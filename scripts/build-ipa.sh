@@ -1,24 +1,35 @@
-#!/bin/bash
+#!/usr/bin/env bash
 set -euo pipefail
 
-output_dir=$(mkdir -p "${1:?Usage: build-ipa.sh OUTPUT_DIR [SOURCE_DIR]}" && cd "$1" && pwd)
-source_dir=${2:-$(cd "$(dirname "$0")/.." && pwd)}
+output_dir=${1:?Usage: build-ipa.sh OUTPUT_DIR}
+source_dir=$(cd "$(dirname "$0")/.." && pwd)
+version=${VERSION:?Set VERSION to the version without the optional v prefix}
+mkdir -p "$output_dir"
+output_dir=$(cd "$output_dir" && pwd)
+workspace="$source_dir/Photochem.xcworkspace"
 
+build_dir=$(mktemp -d)
+trap 'rm -rf "$build_dir"' EXIT
 # AltStore signs the archive with the recipient's Apple account.
 xcodebuild archive \
-  -workspace "$source_dir/Photochem.xcworkspace" \
+  -workspace "$workspace" \
   -scheme Photochem \
   -configuration Release \
   -destination 'generic/platform=iOS' \
-  -archivePath "$output_dir/Photochem.xcarchive" \
-  -derivedDataPath "$output_dir/DerivedData" \
+  -archivePath "$build_dir/Photochem.xcarchive" \
+  -derivedDataPath "$build_dir/DerivedData" \
   -skipPackagePluginValidation -skipMacroValidation \
-  CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+  MARKETING_VERSION="$version" \
+  CODE_SIGNING_ALLOWED=NO \
+  CODE_SIGNING_REQUIRED=NO
 
-payload=$(mktemp -d "$output_dir/payload.XXXXXX")
-trap 'rm -rf "$payload"' EXIT
-mkdir "$payload/Payload"
-ditto "$output_dir/Photochem.xcarchive/Products/Applications/PhotochemApp.app" \
-  "$payload/Payload/PhotochemApp.app"
-ditto -c -k --keepParent "$payload/Payload" "$output_dir/Photochem.ipa"
+apps=("$build_dir/Photochem.xcarchive/Products/Applications/"*.app)
+if [[ ${#apps[@]} -ne 1 || ! -d ${apps[0]} ]]; then
+  echo 'Expected exactly one app in the Xcode archive.' >&2
+  exit 1
+fi
+mkdir "$build_dir/Payload"
+ditto "${apps[0]}" "$build_dir/Payload/${apps[0]##*/}"
+ditto -c -k --keepParent "$build_dir/Payload" "$build_dir/Photochem.ipa"
+mv -f "$build_dir/Photochem.ipa" "$output_dir/Photochem.ipa"
 echo "IPA: $output_dir/Photochem.ipa"
