@@ -4,7 +4,7 @@ Photochem — таймер для проявки плёнки на iPhone. Ра�
 
 ## Установка
 
-В новых [релизах Photochem](https://github.com/djachenko/photochem/releases) будет доступна неподписанная сборка `Photochem.ipa` для iPhone. Источник для AltStore и SideStore готовится в отдельном [репозитории фида](https://github.com/djachenko/altstore-feed).
+В новых [релизах Photochem](https://github.com/djachenko/photochem/releases) будет доступна неподписанная сборка `Photochem.ipa` для iPhone. Источник для AltStore и SideStore готовится в отдельном [репозитории AltStore](https://github.com/djachenko/altstore).
 
 ## Зачем отдельный таймер
 
