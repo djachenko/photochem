@@ -6,9 +6,96 @@ on:
       - master
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: photochem-release
+  cancel-in-progress: false
 
 jobs:
-  release:
-    uses: djachenko/repokit/.github/workflows/swift-app-release.yml@0.14
-    secrets: inherit
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      released: ${{ steps.plan.outputs.released }}
+      tag: ${{ steps.plan.outputs.tag }}
+      sha: ${{ steps.plan.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: cocogitto/cocogitto-action@v4.2.0
+        with:
+          install-only: true
+      - name: Plan release
+        id: plan
+        run: python3 scripts/release.py --notes "$RUNNER_TEMP/release-notes.md"
+      - uses: actions/upload-artifact@v7
+        if: steps.plan.outputs.released == 'true'
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/release-notes.md
+          if-no-files-found: error
+          overwrite: true
+
+  build:
+    runs-on: macos-latest
+    needs: version
+    if: needs.version.outputs.released == 'true'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.version.outputs.sha }}
+          persist-credentials: false
+      - name: Build and validate the unsigned IPA
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          VERSION="${TAG#v}" scripts/build-ipa.sh "$RUNNER_TEMP/ipa"
+          python3 scripts/validate_ipa.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$TAG"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: photochem-ipa
+          path: ${{ runner.temp }}/ipa/Photochem.ipa
+          if-no-files-found: error
+          overwrite: true
+
+  publish:
+    runs-on: ubuntu-latest
+    needs: [version, build]
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: photochem-ipa
+          path: ${{ runner.temp }}/ipa
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-notes
+          path: ${{ runner.temp }}/release-notes
+      - name: Publish new release with IPA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ needs.version.outputs.tag }}
+          SHA: ${{ needs.version.outputs.sha }}
+        run: python3 scripts/publish_ipa.py "$TAG" "$RUNNER_TEMP/ipa/Photochem.ipa" "$SHA" --notes "$RUNNER_TEMP/release-notes/release-notes.md"
+
+  sync-altstore:
+    runs-on: ubuntu-latest
+    needs: [version, publish]
+    if: vars.ALTSTORE_FEED_REPO != ''
+    permissions: {}
+    steps:
+      - name: Request an AltStore source sync
+        env:
+          GH_TOKEN: ${{ secrets.ALTSTORE_FEED_TOKEN }}
+          FEED_REPO: ${{ vars.ALTSTORE_FEED_REPO }}
+          TAG: ${{ needs.version.outputs.tag }}
+        run: |
+          gh api --method POST "repos/$FEED_REPO/dispatches" -f event_type=app-release \
+            -f "client_payload[repository]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$TAG"
