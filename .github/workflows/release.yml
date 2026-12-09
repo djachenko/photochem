@@ -39,7 +39,7 @@ jobs:
           overwrite: true
 
   build:
-    runs-on: macos-latest
+    runs-on: macos-26-intel
     needs: version
     if: needs.version.outputs.released == 'true'
     steps:
