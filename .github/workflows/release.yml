@@ -94,9 +94,17 @@ jobs:
     if: vars.ALTSTORE_FEED_REPO != ''
     permissions: {}
     steps:
+      - uses: actions/create-github-app-token@v3
+        id: feed-token
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: altstore
+          permission-contents: write
       - name: Request an AltStore source sync
         env:
-          GH_TOKEN: ${{ secrets.ALTSTORE_FEED_TOKEN }}
+          GH_TOKEN: ${{ steps.feed-token.outputs.token }}
           FEED_REPO: ${{ vars.ALTSTORE_FEED_REPO }}
           TAG: ${{ needs.version.outputs.tag }}
         run: |
