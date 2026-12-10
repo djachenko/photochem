@@ -32,6 +32,11 @@ with zipfile.ZipFile(ipa) as archive:
     for path in (f"{app_path}/Info.plist", extension_path):
         info = plistlib.loads(archive.read(path))
 
+        expected_id = ("siberia.djachenko.photochem.widgets" if path == extension_path
+                       else "siberia.djachenko.photochem")
+        if info.get("CFBundleIdentifier") != expected_id:
+            sys.exit(f"{path} bundle identifier does not match {expected_id}.")
+
         if info.get("CFBundleShortVersionString") != version:
             sys.exit(f"{path} version does not match {tag}.")
 
