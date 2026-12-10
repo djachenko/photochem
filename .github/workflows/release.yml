@@ -53,10 +53,13 @@ jobs:
         run: |
           VERSION="${TAG#v}" scripts/build-ipa.sh "$RUNNER_TEMP/ipa"
           python3 scripts/validate_ipa.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$TAG"
+          python3 scripts/altstore_metadata.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$RUNNER_TEMP/ipa/altstore.json" --entitlements scripts/altstore-entitlements.json
       - uses: actions/upload-artifact@v7
         with:
           name: photochem-ipa
-          path: ${{ runner.temp }}/ipa/Photochem.ipa
+          path: |
+            ${{ runner.temp }}/ipa/Photochem.ipa
+            ${{ runner.temp }}/ipa/altstore.json
           if-no-files-found: error
           overwrite: true
 
@@ -83,7 +86,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.version.outputs.tag }}
           SHA: ${{ needs.version.outputs.sha }}
-        run: python3 scripts/publish_ipa.py "$TAG" "$RUNNER_TEMP/ipa/Photochem.ipa" "$SHA" --notes "$RUNNER_TEMP/release-notes/release-notes.md"
+        run: python3 scripts/publish_ipa.py "$TAG" "$RUNNER_TEMP/ipa/Photochem.ipa" "$SHA" --metadata "$RUNNER_TEMP/ipa/altstore.json" --notes "$RUNNER_TEMP/release-notes/release-notes.md"
 
   sync-altstore:
     runs-on: ubuntu-latest

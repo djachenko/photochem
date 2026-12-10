@@ -17,7 +17,7 @@ def gh_release(*args):
     subprocess.run(["gh", "release", *args], check=True)
 
 
-def publish(tag, ipa, sha, notes):
+def publish(tag, ipa, metadata, sha, notes):
     repo = os.environ["GH_REPO"]
     pages = gh_json("--paginate", "--slurp", f"repos/{repo}/releases?per_page=100")
     release = next((item for page in pages for item in page if item["tag_name"] == tag), None)
@@ -28,15 +28,16 @@ def publish(tag, ipa, sha, notes):
         raise SystemExit(f"Tag {tag} already points to a different commit.")
 
     if release is None:
-        gh_release("create", tag, ipa, "--target", sha, "--title", tag, "--notes-file", notes)
+        gh_release("create", tag, ipa, metadata, "--target", sha, "--title", tag, "--notes-file", notes)
     elif release["draft"] and not release["prerelease"] and release["target_commitish"] == sha:
-        gh_release("upload", tag, ipa, "--clobber")
+        gh_release("upload", tag, ipa, metadata, "--clobber")
         gh_release("edit", tag, "--draft=false")
     elif not (
         tag_exists
         and not release["draft"]
         and not release["prerelease"]
-        and any(asset["name"] == ipa.name and asset["state"] == "uploaded" for asset in release["assets"])
+        and all(any(asset["name"] == name and asset["state"] == "uploaded" for asset in release["assets"])
+                for name in (ipa.name, metadata.name))
     ):
         raise SystemExit(f"Release {tag} already exists with different contents.")
 
@@ -47,12 +48,15 @@ def main():
     parser.add_argument("ipa", type=Path)
     parser.add_argument("sha")
     parser.add_argument("--notes", required=True, type=Path)
+    parser.add_argument("--metadata", required=True, type=Path)
     args = parser.parse_args()
     if not STABLE_TAG.fullmatch(args.tag):
         parser.error("Expected a stable tag.")
     if args.ipa.name != "Photochem.ipa" or not args.ipa.is_file() or not args.ipa.stat().st_size:
         parser.error("Expected a non-empty Photochem.ipa.")
-    publish(args.tag, args.ipa, args.sha, args.notes)
+    if args.metadata.name != "altstore.json" or not args.metadata.is_file() or not args.metadata.stat().st_size:
+        parser.error("Expected a non-empty altstore.json.")
+    publish(args.tag, args.ipa, args.metadata, args.sha, args.notes)
 
 
 if __name__ == "__main__":
