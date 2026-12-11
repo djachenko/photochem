@@ -136,6 +136,4 @@ jobs:
           GH_TOKEN: ${{ steps.feed-token.outputs.token }}
           FEED_REPO: ${{ vars.ALTSTORE_FEED_REPO }}
           TAG: ${{ needs.version.outputs.tag }}
-        run: |
-          gh api --method POST "repos/$FEED_REPO/dispatches" -f event_type=app-release \
-            -f "client_payload[repository]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$TAG"
+        run: gh api --method POST "repos/$FEED_REPO/dispatches" -f event_type=app-release -f "client_payload[repository]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$TAG"
