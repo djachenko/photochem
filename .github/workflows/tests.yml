@@ -4,11 +4,25 @@ on:
   push:
     branches:
       - '**'
-      - '!master'
     tags-ignore:
       - '**'
 
 jobs:
-  tests:
-    uses: djachenko/repokit/.github/workflows/swift-app-tests.yml@0.14
-    secrets: inherit
+  test:
+    name: tests / test
+    runs-on: macos-26-intel
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Lint
+        run: |
+          which swiftlint || brew install swiftlint
+          swiftlint
+
+      - name: Test
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -er '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcodebuild test -workspace Photochem.xcworkspace -scheme Photochem \
+            -destination "id=$udid" \
+            -skipPackagePluginValidation -skipMacroValidation
