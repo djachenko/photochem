@@ -14,9 +14,12 @@ if not re.fullmatch(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", tag)
 
 version = tag.removeprefix("v")
 settings = (Path(__file__).resolve().parents[1] / "PhotochemApp/Version.xcconfig").read_text(encoding="utf-8")
+
 builds = re.findall(r"(?m)^CURRENT_PROJECT_VERSION = ([0-9]+)$", settings)
+
 if len(builds) != 1:
     sys.exit("Expected one build version in Version.xcconfig.")
+
 expected_build = builds[0]
 
 with zipfile.ZipFile(ipa) as archive:
