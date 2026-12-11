@@ -64,10 +64,7 @@ jobs:
       - name: Build and validate the unsigned IPA
         env:
           TAG: ${{ needs.version.outputs.tag }}
-        run: |
-          scripts/build-ipa.sh "$RUNNER_TEMP/ipa"
-          python3 scripts/validate_ipa.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$TAG"
-          python3 scripts/altstore_metadata.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$RUNNER_TEMP/ipa/altstore.json" --entitlements scripts/altstore-entitlements.json
+        run: bash scripts/build-release-ipa.sh "$RUNNER_TEMP/ipa" "$TAG"
       - uses: actions/upload-artifact@v7
         with:
           name: photochem-ipa
