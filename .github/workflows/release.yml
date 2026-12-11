@@ -53,16 +53,8 @@ jobs:
         id: prepare
         env:
           TAG: ${{ needs.version.outputs.tag }}
-        run: |
-          python3 scripts/update_version.py "$TAG"
-          git config user.name repokit
-          git config user.email repokit@djachenko
-          COMMIT_DATE="$(git show -s --format=%cI HEAD)"
-          git add PhotochemApp/Version.xcconfig
-          GIT_AUTHOR_DATE="$COMMIT_DATE" GIT_COMMITTER_DATE="$COMMIT_DATE" \
-            git commit -m "chore(version): $TAG [skip ci]"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          git bundle create "$RUNNER_TEMP/release-commit.bundle" HEAD "^${{ needs.version.outputs.sha }}"
+          BASE_SHA: ${{ needs.version.outputs.sha }}
+        run: bash scripts/prepare-release.sh "$TAG" "$BASE_SHA"
       - uses: actions/upload-artifact@v7
         with:
           name: release-commit
