@@ -4,7 +4,6 @@ set -euo pipefail
 output_dir=${1:?Usage: build-ipa.sh OUTPUT_DIR}
 source_dir=$(cd "$(dirname "$0")/.." && pwd)
 
-version=${VERSION:?Set VERSION to the version without the optional v prefix}
 mkdir -p "$output_dir"
 
 output_dir=$(cd "$output_dir" && pwd)
@@ -14,6 +13,11 @@ build_dir=$(mktemp -d)
 trap 'rm -rf "$build_dir"' EXIT
 
 # AltStore signs the archive with the recipient's Apple account.
+version_setting=()
+if [[ -n ${VERSION:-} ]]; then
+  version_setting=("MARKETING_VERSION=$VERSION")
+fi
+
 xcodebuild archive \
   -workspace "$workspace" \
   -scheme Photochem \
@@ -22,7 +26,7 @@ xcodebuild archive \
   -archivePath "$build_dir/Photochem.xcarchive" \
   -derivedDataPath "$build_dir/DerivedData" \
   -skipPackagePluginValidation -skipMacroValidation \
-  MARKETING_VERSION="$version" \
+  ${version_setting[@]+"${version_setting[@]}"} \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO
 
