@@ -22,7 +22,4 @@ jobs:
       - name: Test release metadata extraction
         run: python3 -B -m unittest discover -s scripts/tests
       - name: Build and validate the unsigned IPA
-        run: |
-          VERSION=0.0.0 scripts/build-ipa.sh "$RUNNER_TEMP/ipa"
-          python3 scripts/validate_ipa.py "$RUNNER_TEMP/ipa/Photochem.ipa" 0.0.0
-          python3 scripts/altstore_metadata.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$RUNNER_TEMP/ipa/altstore.json" --entitlements scripts/altstore-entitlements.json
+        run: VERSION=0.0.0 bash scripts/build-release-ipa.sh "$RUNNER_TEMP/ipa" 0.0.0

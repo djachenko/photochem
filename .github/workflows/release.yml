@@ -42,18 +42,29 @@ jobs:
     runs-on: macos-26-intel
     needs: version
     if: needs.version.outputs.released == 'true'
+    outputs:
+      sha: ${{ steps.prepare.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
         with:
           ref: ${{ needs.version.outputs.sha }}
           persist-credentials: false
+      - name: Prepare release commit
+        id: prepare
+        env:
+          TAG: ${{ needs.version.outputs.tag }}
+          BASE_SHA: ${{ needs.version.outputs.sha }}
+        run: bash scripts/prepare-release.sh "$TAG" "$BASE_SHA"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-commit
+          path: ${{ runner.temp }}/release-commit.bundle
+          if-no-files-found: error
+          overwrite: true
       - name: Build and validate the unsigned IPA
         env:
           TAG: ${{ needs.version.outputs.tag }}
-        run: |
-          VERSION="${TAG#v}" scripts/build-ipa.sh "$RUNNER_TEMP/ipa"
-          python3 scripts/validate_ipa.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$TAG"
-          python3 scripts/altstore_metadata.py "$RUNNER_TEMP/ipa/Photochem.ipa" "$RUNNER_TEMP/ipa/altstore.json" --entitlements scripts/altstore-entitlements.json
+        run: bash scripts/build-release-ipa.sh "$RUNNER_TEMP/ipa" "$TAG"
       - uses: actions/upload-artifact@v7
         with:
           name: photochem-ipa
@@ -69,9 +80,27 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/create-github-app-token@v3
+        id: release-token
+        with:
+          client-id: ${{ secrets.APP_CLIENT_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
+          ref: ${{ needs.version.outputs.sha }}
+          fetch-depth: 0
+          token: ${{ steps.release-token.outputs.token }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-commit
+          path: ${{ runner.temp }}
+      - name: Push validated release commit
+        env:
+          RELEASE_SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          git fetch "$RUNNER_TEMP/release-commit.bundle" HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$RELEASE_SHA"
+          git push origin "$RELEASE_SHA:refs/heads/master"
       - uses: actions/download-artifact@v8
         with:
           name: photochem-ipa
@@ -85,7 +114,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ needs.version.outputs.tag }}
-          SHA: ${{ needs.version.outputs.sha }}
+          SHA: ${{ needs.build.outputs.sha }}
         run: python3 scripts/publish_ipa.py "$TAG" "$RUNNER_TEMP/ipa/Photochem.ipa" "$SHA" --metadata "$RUNNER_TEMP/ipa/altstore.json" --notes "$RUNNER_TEMP/release-notes/release-notes.md"
 
   sync-altstore:
@@ -107,6 +136,4 @@ jobs:
           GH_TOKEN: ${{ steps.feed-token.outputs.token }}
           FEED_REPO: ${{ vars.ALTSTORE_FEED_REPO }}
           TAG: ${{ needs.version.outputs.tag }}
-        run: |
-          gh api --method POST "repos/$FEED_REPO/dispatches" -f event_type=app-release \
-            -f "client_payload[repository]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$TAG"
+        run: gh api --method POST "repos/$FEED_REPO/dispatches" -f event_type=app-release -f "client_payload[repository]=$GITHUB_REPOSITORY" -f "client_payload[tag]=$TAG"

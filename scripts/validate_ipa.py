@@ -2,6 +2,7 @@ import plistlib
 import re
 import sys
 import zipfile
+from pathlib import Path
 
 if len(sys.argv) != 3:
     sys.exit("Usage: validate_ipa.py IPA TAG")
@@ -12,6 +13,14 @@ if not re.fullmatch(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", tag)
     sys.exit(f"Invalid stable tag: {tag}")
 
 version = tag.removeprefix("v")
+settings = (Path(__file__).resolve().parents[1] / "PhotochemApp/Version.xcconfig").read_text(encoding="utf-8")
+
+builds = re.findall(r"(?m)^CURRENT_PROJECT_VERSION = ([0-9]+)$", settings)
+
+if len(builds) != 1:
+    sys.exit("Expected one build version in Version.xcconfig.")
+
+expected_build = builds[0]
 
 with zipfile.ZipFile(ipa) as archive:
     app_paths = {
@@ -29,6 +38,13 @@ with zipfile.ZipFile(ipa) as archive:
     if extension_path not in archive.namelist():
         sys.exit("Missing Photochem Live Activity extension.")
 
+    app_info = plistlib.loads(archive.read(f"{app_path}/Info.plist"))
+    build = app_info.get("CFBundleVersion")
+    if not isinstance(build, str) or not build:
+        sys.exit("App build version is missing.")
+    if build != expected_build:
+        sys.exit("App build version does not match Version.xcconfig.")
+
     for path in (f"{app_path}/Info.plist", extension_path):
         info = plistlib.loads(archive.read(path))
 
@@ -39,6 +55,9 @@ with zipfile.ZipFile(ipa) as archive:
 
         if info.get("CFBundleShortVersionString") != version:
             sys.exit(f"{path} version does not match {tag}.")
+
+        if info.get("CFBundleVersion") != build:
+            sys.exit(f"{path} build version does not match the app.")
 
         if info.get("CFBundleSupportedPlatforms") != ["iPhoneOS"]:
             sys.exit(f"{path} is not an iPhoneOS build.")
