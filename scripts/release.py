@@ -34,7 +34,7 @@ def plan_release(notes_file):
     previous = next(filter(STABLE_TAG.fullmatch, tags), None)
 
     if previous is None:
-        tag = "0.0.0"
+        tag = "0.1.0"
 
         changelog = ["cog", "changelog"]
     else:
