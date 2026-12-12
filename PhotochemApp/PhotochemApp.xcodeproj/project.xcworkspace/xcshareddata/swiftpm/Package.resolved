@@ -1,13 +1,13 @@
 {
-  "originHash" : "1f834f24f6b263493743ab76566e8bbac986eb4c9b0b57c3b7fa58d56a4e8e17",
+  "originHash" : "095f682432dba9df32235590d0ffddd345ab36a2e743b15c8f1ce6154fc69b1a",
   "pins" : [
     {
       "identity" : "justkitten-swift",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/djachenko/justkitten-swift",
       "state" : {
-        "revision" : "a766ed818db0d59176688a723bec7d149aeead66",
-        "version" : "0.2.0"
+        "revision" : "6594a79c45a50e3aac8c97df62e0d50fcb1c85c4",
+        "version" : "0.4.0"
       }
     },
     {

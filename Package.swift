@@ -33,7 +33,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/djachenko/justkitten-swift",
-            .upToNextMinor(from: "0.2.0")
+            .upToNextMinor(from: "0.4.0")
         ),
     ],
     targets: [
