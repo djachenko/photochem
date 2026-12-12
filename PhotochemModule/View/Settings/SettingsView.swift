@@ -39,7 +39,6 @@ struct SettingsView: View {
             }
 
             Section {
-                LabeledContent(String(localized: .settingsUpdatedAt), value: configService.config.updatedAt)
                 LabeledContent(String(localized: .settingsLastFetch), value: lastFetchText)
                 TextField(String(localized: .settingsURL), text: $remoteURL)
                     .keyboardType(.URL)
@@ -100,8 +99,8 @@ struct SettingsView: View {
             switch result {
                 case .upToDate:
                     statusMessage = String(localized: .settingsConfigUpToDate)
-                case .updated(let updatedAt):
-                    statusMessage = String(localized: .settingsConfigUpdated(updatedAt))
+                case .updated:
+                    statusMessage = String(localized: .settingsConfigUpdated)
                 case .rejected(let reason):
                     failureMessage = String(localized: .settingsConfigRejected(reason))
                 case .serverError(let statusCode):

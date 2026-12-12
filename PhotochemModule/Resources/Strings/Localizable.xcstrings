@@ -1016,7 +1016,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфиг обновлён (от %@)"
+            "value" : "Конфиг обновлён"
           }
         }
       }

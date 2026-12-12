@@ -12,7 +12,7 @@ protocol ConfigService: AnyObject {
 
 enum ConfigRefreshResult: Equatable {
     case upToDate
-    case updated(updatedAt: String)
+    case updated
     case rejected(reason: String)
     case serverError(statusCode: Int)
     case unreachable
@@ -80,7 +80,7 @@ final class ConfigServiceImpl: ConfigService {
         )
 
         if outcome.updated > 0 {
-            return .updated(updatedAt: config.updatedAt)
+            return .updated
         }
         if let reason = outcome.rejected.first {
             return .rejected(reason: reason)

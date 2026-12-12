@@ -12,14 +12,13 @@ struct ConfigServiceTests {
     func appliesValidFilesAndKeepsPreviousVersionOfBrokenOne() async throws {
         let (service, settings) = try makeService()
         defer { service.resetToBundled() }
-        let expectedUpdatedAt = max(service.config.updatedAt, remoteUpdatedAt)
 
         StubURLProtocol.responses = [
             "index.json": .ok(#"["c41_generic.json", "extra.json"]"#),
             "c41_generic.json": .ok(processJSON(id: "c41_generic", name: "C-41 remote")),
             "extra.json": .ok(processJSON(id: "extra", name: "Extra v1")),
         ]
-        #expect(await service.refreshFromRemote() == .updated(updatedAt: expectedUpdatedAt))
+        #expect(await service.refreshFromRemote() == .updated)
         #expect(service.process(id: "c41_generic")?.name == "C-41 remote")
         #expect(service.process(id: "extra")?.name == "Extra v1")
         #expect(settings.etags.keys.sorted() == ["c41_generic.json", "extra.json"])
