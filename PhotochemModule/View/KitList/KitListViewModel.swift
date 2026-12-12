@@ -5,25 +5,23 @@ import SwiftData
 @MainActor
 @Observable
 final class KitListViewModel {
-    private let configService: ConfigService
     private let modelContext: ModelContext
 
     var kitPendingDeletion: ChemistryKit?
 
-    init(configService: ConfigService, modelContext: ModelContext) {
-        self.configService = configService
+    init(modelContext: ModelContext) {
         self.modelContext = modelContext
     }
 
     func subtitle(for kit: ChemistryKit) -> String {
-        guard let process = configService.process(id: kit.processID) else {
+        guard let process = kit.process else {
             return String(localized: .kitListSubtitleWithoutProcess(kit.mileage))
         }
         return String(localized: .kitListSubtitle(kit.mileage, process.capacityFilms, kit.ageDays))
     }
 
     func isExpired(_ kit: ChemistryKit) -> Bool {
-        guard let process = configService.process(id: kit.processID) else {
+        guard let process = kit.process else {
             return false
         }
 
@@ -31,7 +29,7 @@ final class KitListViewModel {
     }
 
     func isExhausted(_ kit: ChemistryKit) -> Bool {
-        guard let process = configService.process(id: kit.processID) else {
+        guard let process = kit.process else {
             return false
         }
 

@@ -1,4 +1,5 @@
 import Foundation
+import PhotochemCore
 import SwiftData
 
 @Model
@@ -10,6 +11,7 @@ final class ChemistryKit {
     var processName: String
     var mixedAt: Date
     var archivedAt: Date?
+    var process: DevelopmentProcess?
 
     @Relationship(deleteRule: .cascade, inverse: \DevelopmentSession.kit)
     var sessions: [DevelopmentSession]

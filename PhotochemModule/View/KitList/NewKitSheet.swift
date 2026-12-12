@@ -6,15 +6,17 @@ import SwinjectAutoregistration
 struct NewKitSheet: View {
     private let configService: ConfigService
     private let modelContext: ModelContext
+    private let processSnapshots: ProcessSnapshots
 
     @Environment(\.dismiss) private var dismiss
 
     @State private var selectedProcessID: String?
     @State private var mixedAt = Date.now
 
-    init(configService: ConfigService, modelContext: ModelContext) {
+    init(configService: ConfigService, modelContext: ModelContext, processSnapshots: ProcessSnapshots) {
         self.configService = configService
         self.modelContext = modelContext
+        self.processSnapshots = processSnapshots
     }
 
     private var processes: [DevelopmentProcess] {
@@ -78,13 +80,13 @@ struct NewKitSheet: View {
             return
         }
 
-        modelContext.insert(
-            ChemistryKit(
-                processID: process.id,
-                processName: process.name,
-                mixedAt: mixedAt
-            )
-        )
+        guard let snapshot = try? processSnapshots.snapshot(for: process) else {
+            return
+        }
+
+        let kit = ChemistryKit(processID: process.id, processName: process.name, mixedAt: mixedAt)
+        kit.process = snapshot
+        modelContext.insert(kit)
 
         try? modelContext.save()
 

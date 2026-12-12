@@ -64,7 +64,7 @@ struct ConfigServiceTests {
             fileManager: EmptyFileManager()
         )
 
-        #expect(service.config.processes.isEmpty)
+        #expect(service.availableProcesses().isEmpty)
     }
 
     private func makeService() throws -> (ConfigServiceImpl, SettingsStore) {

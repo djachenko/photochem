@@ -12,6 +12,9 @@ struct AppAssembly: Assembly {
         container.autoregister(SettingsStore.init)
             .inObjectScope(.container)
 
+        container.autoregister(ProcessSnapshots.init)
+        container.autoregister(HistoryTransfer.init)
+
         container.autoregister(ConfigServiceImpl.init)
             .implements(ConfigService.self)
             .inObjectScope(.container)

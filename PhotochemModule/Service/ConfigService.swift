@@ -2,8 +2,6 @@ import Foundation
 import PhotochemCore
 
 protocol ConfigService: AnyObject {
-    var config: ProcessConfig { get }
-
     func process(id: String) -> DevelopmentProcess?
     func availableProcesses() -> [DevelopmentProcess]
     func refreshFromRemote() async -> ConfigRefreshResult
@@ -24,7 +22,7 @@ enum ConfigRefreshResult: Equatable {
 /// именем, но тем же id процесса — отбрасывается, bundled побеждает.
 @Observable
 final class ConfigServiceImpl: ConfigService {
-    private(set) var config: ProcessConfig
+    private var config: ProcessConfig
 
     private let settings: SettingsStore
     private let urlSession: URLSession
