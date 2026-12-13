@@ -12,8 +12,7 @@ struct RunnerAssembly: Assembly {
         container.register(SummaryView.self) { resolver in
             SummaryView(
                 session: resolver ~> DevelopmentSession.self,
-                onFinish: resolver ~> (() -> Void).self,
-                configService: resolver ~> ConfigService.self
+                onFinish: resolver ~> (() -> Void).self
             )
         }
     }

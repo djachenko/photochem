@@ -3,35 +3,39 @@ import SwiftUI
 import SwinjectAutoregistration
 
 struct SettingsView: View {
-    private let settings: SettingsStore
-    private let configService: ConfigService
+    @State private var viewModel: SettingsViewModel
 
-    @State private var tankSize = 5
-    @State private var preAlertSeconds: Int?
-    @State private var remoteURL = ""
-    @State private var isRefreshing = false
-    @State private var statusMessage: String?
-    @State private var failureMessage: String?
-
-    init(settings: SettingsStore, configService: ConfigService) {
-        self.settings = settings
-        self.configService = configService
+    init(viewModel: SettingsViewModel) {
+        _viewModel = State(initialValue: viewModel)
     }
 
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         Form {
             Section(String(localized: .settingsDevelopmentSection)) {
-                Stepper(String(localized: .settingsTankSize(tankSize)), value: $tankSize, in: 1...10)
-                Picker(String(localized: .settingsPreAlert), selection: $preAlertSeconds) {
-                    Text(String(localized: .settingsPreAlertFromConfig)).tag(Int?.none)
+                Stepper(
+                    String(localized: .settingsTankSize(viewModel.tankSize)),
+                    value: $viewModel.tankSize,
+                    in: 1...10
+                )
+
+                Picker(
+                    String(localized: .settingsPreAlert),
+                    selection: $viewModel.preAlertSeconds
+                ) {
+                    Text(String(localized: .settingsPreAlertFromConfig))
+                        .tag(Int?.none)
+
                     ForEach([15, 20, 30, 45, 60], id: \.self) { seconds in
-                        Text(seconds.formatted()).tag(Int?.some(seconds))
+                        Text(seconds.formatted())
+                            .tag(Int?.some(seconds))
                     }
                 }
             }
 
             Section(String(localized: .settingsProcessesSection)) {
-                ForEach(configService.availableProcesses()) { process in
+                ForEach(viewModel.processes) { process in
                     NavigationLink(process.name) {
                         ProcessSpecView(process: process)
                     }
@@ -39,77 +43,48 @@ struct SettingsView: View {
             }
 
             Section {
-                LabeledContent(String(localized: .settingsUpdatedAt), value: configService.config.updatedAt)
-                LabeledContent(String(localized: .settingsLastFetch), value: lastFetchText)
-                TextField(String(localized: .settingsURL), text: $remoteURL)
+                LabeledContent(
+                    String(localized: .settingsLastFetch),
+                    value: viewModel.lastFetchText
+                )
+
+                TextField(String(localized: .settingsURL), text: $viewModel.remoteURL)
                     .keyboardType(.URL)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+
                 Button(String(localized: .settingsRefresh)) {
-                    refresh()
+                    viewModel.refresh()
                 }
-                .disabled(isRefreshing)
+                .disabled(viewModel.isRefreshing)
+
                 Button(String(localized: .settingsResetToBundled)) {
-                    configService.resetToBundled()
-                    statusMessage = String(localized: .settingsBundledApplied)
+                    viewModel.resetToBundled()
                 }
             } header: {
                 Text(String(localized: .settingsConfigSection))
             } footer: {
-                if let statusMessage {
+                if let statusMessage = viewModel.configResult?.statusMessage {
                     Text(statusMessage)
                 }
             }
+
+            HistoryTransferSection(viewModel: viewModel)
         }
         .navigationTitle(String(localized: .settingsTitle))
-        .alert(String(localized: .settingsFailureTitle), isPresented: .constant(failureMessage != nil)) {
+        .alert(
+            String(localized: .settingsFailureTitle),
+            isPresented: Binding(
+                get: { viewModel.configResult?.failureMessage != nil },
+                set: { if !$0 { viewModel.configResult = nil } }
+            )
+        ) {
             Button(String(localized: .settingsOk)) {
-                failureMessage = nil
+                viewModel.configResult = nil
             }
         } message: {
-            if let failureMessage {
+            if let failureMessage = viewModel.configResult?.failureMessage {
                 Text(failureMessage)
-            }
-        }
-        .onAppear {
-            tankSize = settings.tankSize
-            preAlertSeconds = settings.preAlertSeconds
-            remoteURL = settings.remoteURL
-        }
-        .onChange(of: tankSize) { _, newValue in
-            settings.tankSize = newValue
-        }
-        .onChange(of: preAlertSeconds) { _, newValue in
-            settings.preAlertSeconds = newValue
-        }
-        .onChange(of: remoteURL) { _, newValue in
-            settings.remoteURL = newValue
-            settings.etags = [:]
-        }
-    }
-
-    private var lastFetchText: String {
-        settings.lastFetchAt.map { $0.formatted(.dateAndTime) } ?? String(localized: .settingsNever)
-    }
-
-    private func refresh() {
-        isRefreshing = true
-        Task {
-            let result = await configService.refreshFromRemote()
-            isRefreshing = false
-            switch result {
-                case .upToDate:
-                    statusMessage = String(localized: .settingsConfigUpToDate)
-                case .updated(let updatedAt):
-                    statusMessage = String(localized: .settingsConfigUpdated(updatedAt))
-                case .rejected(let reason):
-                    failureMessage = String(localized: .settingsConfigRejected(reason))
-                case .serverError(let statusCode):
-                    failureMessage = String(localized: .settingsServerError(statusCode))
-                case .unreachable:
-                    failureMessage = String(localized: .settingsUnreachable)
-                case .insecureURL:
-                    failureMessage = String(localized: .settingsInsecureURL)
             }
         }
     }

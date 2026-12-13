@@ -1016,7 +1016,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Конфиг обновлён (от %@)"
+            "value" : "Конфиг обновлён"
           }
         }
       }
@@ -1050,6 +1050,149 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Конфиг не обновлён"
+          }
+        }
+      }
+    },
+    "settingsHistoryExport" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Экспортировать журнал"
+          }
+        }
+      }
+    },
+    "settingsHistoryExportError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить файл журнала."
+          }
+        }
+      }
+    },
+    "settingsHistoryExported" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Журнал сохранён в файл."
+          }
+        }
+      }
+    },
+    "settingsHistoryFailureTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Операция с журналом не выполнена"
+          }
+        }
+      }
+    },
+    "settingsHistoryImport" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импортировать журнал"
+          }
+        }
+      }
+    },
+    "settingsHistoryImportError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось восстановить журнал. Проверьте, что выбран файл экспорта Photochem."
+          }
+        }
+      }
+    },
+    "settingsHistoryImportReport" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавлено (уже было):\nКомплекты: %lld (%lld)\nСеансы: %lld (%lld)\nПлёнки: %lld (%lld)\nЭтапы: %lld (%lld)"
+          }
+        }
+      }
+    },
+    "settingsHistoryImportTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Импорт журнала"
+          }
+        }
+      }
+    },
+    "settingsHistoryImported" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые записи добавлены в журнал."
+          }
+        }
+      }
+    },
+    "settingsHistoryNoChanges" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В файле нет новых записей."
+          }
+        }
+      }
+    },
+    "settingsHistorySection" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Перенос журнала"
+          }
+        }
+      }
+    },
+    "settingsHistoryUnsavedChanges" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "В журнале есть несохранённые изменения. Повторите импорт после сохранения."
+          }
+        }
+      }
+    },
+    "settingsHistoryUnsupportedVersion" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Эта версия Photochem не поддерживает формат файла."
           }
         }
       }

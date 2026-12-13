@@ -6,12 +6,10 @@ struct SummaryView: View {
     let session: DevelopmentSession
 
     private let onFinish: () -> Void
-    private let configService: ConfigService
 
-    init(session: DevelopmentSession, onFinish: @escaping () -> Void, configService: ConfigService) {
+    init(session: DevelopmentSession, onFinish: @escaping () -> Void) {
         self.session = session
         self.onFinish = onFinish
-        self.configService = configService
     }
 
     var body: some View {
@@ -43,7 +41,7 @@ struct SummaryView: View {
         guard let kit = session.kit else {
             return nil
         }
-        guard let process = configService.process(id: kit.processID) else {
+        guard let process = kit.process else {
             return "\(kit.mileage)"
         }
         return "\(kit.mileage) из \(process.capacityFilms)"

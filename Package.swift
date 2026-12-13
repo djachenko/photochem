@@ -33,13 +33,20 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/djachenko/justkitten-swift",
-            .upToNextMinor(from: "0.2.0")
-        ),
+            .upToNextMinor(from: "0.4.0")
+        )
     ],
     targets: [
         .target(
             name: "PhotochemCore",
-            path: "PhotochemModule/Core/Sources/PhotochemCore"
+            path: "PhotochemModule",
+            exclude: [
+                "Activity", "DI", "Preview", "Resources", "Scripts", "Service", "Tests", "View", "Widgets",
+                "Constants.swift", "PhotochemModule.swift", "Core/Tests", "Core/.swiftlint.yml",
+                "Model/ChemistryKit.swift", "Model/DevelopmentSession.swift", "Model/FilmRecord.swift",
+                "Model/SessionStatus.swift", "Model/StageSnapshot.swift",
+            ],
+            sources: ["Core/Sources/PhotochemCore", "Model/DevelopmentProcess.swift"]
         ),
         .target(
             name: "PhotochemActivity",
@@ -53,6 +60,10 @@ let package = Package(
                 "Swinject",
                 "SwinjectAutoregistration",
                 .product(
+                    name: "JustKitten",
+                    package: "justkitten-swift"
+                ),
+                .product(
                     name: "JustKittenDI",
                     package: "justkitten-swift"
                 ),
@@ -62,7 +73,14 @@ let package = Package(
                 ),
             ],
             path: "PhotochemModule",
-            exclude: ["Core", "Activity", "Widgets", "Tests", "Scripts"],
+            exclude: [
+                "Core",
+                "Activity",
+                "Widgets",
+                "Tests",
+                "Scripts",
+                "Model/DevelopmentProcess.swift",
+            ],
             sources: [
                 "PhotochemModule.swift",
                 "Constants.swift",

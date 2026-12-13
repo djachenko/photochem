@@ -56,7 +56,6 @@ public enum ConfigParser {
         return DevelopmentProcess(
             id: raw.id,
             name: raw.name,
-            updatedAt: raw.updatedAt,
             capacityFilms: raw.capacityFilms,
             shelfLifeDays: raw.shelfLifeDays,
             preAlertSeconds: raw.preAlertSeconds,
@@ -158,7 +157,6 @@ public enum ConfigParser {
 
 private struct RawProcess: Decodable {
     let schemaVersion: Int
-    let updatedAt: String
     let id: String
     let name: String
     let capacityFilms: Int
@@ -168,7 +166,6 @@ private struct RawProcess: Decodable {
 
     enum CodingKeys: String, CodingKey {
         case schemaVersion = "schema_version"
-        case updatedAt = "updated_at"
         case id
         case name
         case capacityFilms = "capacity_films"

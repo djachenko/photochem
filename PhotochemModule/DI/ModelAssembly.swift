@@ -1,4 +1,5 @@
 import JustKittenDI
+import PhotochemCore
 import SwiftData
 import Swinject
 import SwinjectAutoregistration
@@ -14,6 +15,7 @@ struct ModelAssembly: Assembly {
                     DevelopmentSession.self,
                     FilmRecord.self,
                     StageSnapshot.self,
+                    DevelopmentProcess.self,
                     configurations: ModelConfiguration(isStoredInMemoryOnly: isStoredInMemoryOnly)
                 )
             } catch {

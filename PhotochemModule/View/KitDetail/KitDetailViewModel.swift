@@ -7,17 +7,15 @@ import SwiftData
 final class KitDetailViewModel {
     let kit: ChemistryKit
 
-    private let configService: ConfigService
     private let modelContext: ModelContext
 
-    init(kit: ChemistryKit, configService: ConfigService, modelContext: ModelContext) {
+    init(kit: ChemistryKit, modelContext: ModelContext) {
         self.kit = kit
-        self.configService = configService
         self.modelContext = modelContext
     }
 
     var process: DevelopmentProcess? {
-        configService.process(id: kit.processID)
+        kit.process
     }
 
     var mileageText: String {

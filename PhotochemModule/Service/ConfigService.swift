@@ -2,8 +2,6 @@ import Foundation
 import PhotochemCore
 
 protocol ConfigService: AnyObject {
-    var config: ProcessConfig { get }
-
     func process(id: String) -> DevelopmentProcess?
     func availableProcesses() -> [DevelopmentProcess]
     func refreshFromRemote() async -> ConfigRefreshResult
@@ -12,7 +10,7 @@ protocol ConfigService: AnyObject {
 
 enum ConfigRefreshResult: Equatable {
     case upToDate
-    case updated(updatedAt: String)
+    case updated
     case rejected(reason: String)
     case serverError(statusCode: Int)
     case unreachable
@@ -24,7 +22,7 @@ enum ConfigRefreshResult: Equatable {
 /// именем, но тем же id процесса — отбрасывается, bundled побеждает.
 @Observable
 final class ConfigServiceImpl: ConfigService {
-    private(set) var config: ProcessConfig
+    private var config: ProcessConfig
 
     private let settings: SettingsStore
     private let urlSession: URLSession
@@ -80,7 +78,7 @@ final class ConfigServiceImpl: ConfigService {
         )
 
         if outcome.updated > 0 {
-            return .updated(updatedAt: config.updatedAt)
+            return .updated
         }
         if let reason = outcome.rejected.first {
             return .rejected(reason: reason)
