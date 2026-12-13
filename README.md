@@ -54,7 +54,7 @@ Photochem — таймер для проявки плёнки на iPhone. Ра�
 
 ## Разработка
 
-Открывать `Photochem.xcworkspace`, схема `Photochem`. Корневой `Package.swift` описывает переиспользуемые targets; исходники оболочки находятся непосредственно в `PhotochemApp/`. Тесты приложения из `PhotochemModule/Tests/` запускаются вместе с тестами ядра через общий test plan.
+Открывать `Photochem.xcworkspace`, схема `Photochem`. Корневой `Package.swift` описывает переиспользуемые targets; исходники оболочки находятся в `PhotochemApp/App/`. Тесты SDK из `PhotochemModule/Tests/` запускаются вместе с тестами ядра через общий test plan; отдельно от приложения — схемой `PhotochemSDKTests`.
 
 Тесты ядра входят в test plan схемы `Photochem`. Линтер запускается командой `swiftlint` из корня репозитория.
 

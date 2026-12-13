@@ -120,6 +120,14 @@ let package = Package(
             ]
         ),
         .testTarget(
+            name: "PhotochemModuleTests",
+            dependencies: ["PhotochemModule", "PhotochemCore", "PhotochemActivity"],
+            path: "PhotochemModule/Tests",
+            swiftSettings: [
+                .defaultIsolation(MainActor.self),
+            ]
+        ),
+        .testTarget(
             name: "PhotochemCoreTests",
             dependencies: ["PhotochemCore"],
             path: "PhotochemModule/Core/Tests/PhotochemCoreTests"
