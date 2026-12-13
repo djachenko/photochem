@@ -18,13 +18,6 @@
         "identifier" : "PhotochemModuleTests",
         "name" : "PhotochemModuleTests"
       }
-    },
-    {
-      "target" : {
-        "containerPath" : "container:..",
-        "identifier" : "PhotochemCoreTests",
-        "name" : "PhotochemCoreTests"
-      }
     }
   ],
   "version" : 1

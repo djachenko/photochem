@@ -1,5 +1,4 @@
 import Foundation
-import PhotochemCore
 @testable import PhotochemModule
 import Testing
 
@@ -8,7 +7,7 @@ import Testing
 struct ConfigServiceTests {
     private let remoteUpdatedAt = "2026-09-19"
 
-    @Test("C1: битый файл откатывается, остальные применяются")
+    @Test("Applies valid files and keeps previous version of broken one")
     func appliesValidFilesAndKeepsPreviousVersionOfBrokenOne() async throws {
         let (service, settings) = try makeService()
         defer { service.resetToBundled() }
@@ -36,7 +35,7 @@ struct ConfigServiceTests {
         #expect(service.process(id: "c41_generic")?.name == "C-41 remote")
     }
 
-    @Test("C2: файл, пропавший из индекса, уходит из набора")
+    @Test("Drops file missing from index")
     func dropsFileMissingFromIndex() async throws {
         let (service, settings) = try makeService()
         defer { service.resetToBundled() }
@@ -55,7 +54,7 @@ struct ConfigServiceTests {
         #expect(service.process(id: "c41_generic") != nil)
     }
 
-    @Test("C3: bundled и cached файлы читаются через переданный FileManager")
+    @Test("Bundled and cached files use injected file manager")
     func usesInjectedFileManager() throws {
         let defaults = try #require(UserDefaults(suiteName: "ConfigServiceTests.\(UUID().uuidString)"))
         let service = ConfigServiceImpl(
@@ -66,8 +65,10 @@ struct ConfigServiceTests {
 
         #expect(service.availableProcesses().isEmpty)
     }
+}
 
-    private func makeService() throws -> (ConfigServiceImpl, SettingsStore) {
+private extension ConfigServiceTests {
+    func makeService() throws -> (ConfigServiceImpl, SettingsStore) {
         let defaults = try #require(UserDefaults(suiteName: "ConfigServiceTests.\(UUID().uuidString)"))
         let settings = SettingsStore(defaults: defaults)
         settings.remoteURL = "https://config.test/"
@@ -84,7 +85,7 @@ struct ConfigServiceTests {
         return (service, settings)
     }
 
-    private func processJSON(id: String, name: String) -> String {
+    func processJSON(id: String, name: String) -> String {
         """
         {
           "schema_version": 2,

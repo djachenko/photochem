@@ -1,6 +1,4 @@
 import Foundation
-import PhotochemActivity
-import PhotochemCore
 @testable import PhotochemModule
 import SwiftData
 import Testing
@@ -9,7 +7,7 @@ import Testing
 struct SessionRunnerTests {
     private let start = Date(timeIntervalSince1970: 1_000_000)
 
-    @Test("R1")
+    @Test("Starts first stage")
     func startsFirstStage() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -22,7 +20,7 @@ struct SessionRunnerTests {
         ))
     }
 
-    @Test("R2")
+    @Test("Does not fire pre-alert too early")
     func doesNotFirePreAlertTooEarly() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -30,7 +28,7 @@ struct SessionRunnerTests {
         #expect(context.sound.preAlertCount == 0)
     }
 
-    @Test("R3")
+    @Test("Fires pre-alert once")
     func firesPreAlertOnce() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -39,7 +37,7 @@ struct SessionRunnerTests {
         #expect(context.sound.preAlertCount == 1)
     }
 
-    @Test("R4")
+    @Test("Advances to next stage at end")
     func advancesToNextStageAtEnd() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -49,7 +47,7 @@ struct SessionRunnerTests {
         #expect(context.notifications.cancelledStages == [0])
     }
 
-    @Test("R5")
+    @Test("Skips late stage end sound")
     func skipsLateStageEndSound() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -58,7 +56,7 @@ struct SessionRunnerTests {
         #expect(context.sound.stageEndCount == 0)
     }
 
-    @Test("R6")
+    @Test("Finishes after last stage")
     func finishesAfterLastStage() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -69,7 +67,7 @@ struct SessionRunnerTests {
         #expect(context.runner.state == .finished)
     }
 
-    @Test("R7")
+    @Test("Skips pre-alert on short stage")
     func skipsPreAlertOnShortStage() throws {
         let context = try makeRunner(stageSeconds: [8], preAlertSeconds: 10)
         context.runner.start(now: start)
@@ -77,7 +75,7 @@ struct SessionRunnerTests {
         #expect(context.sound.preAlertCount == 0)
     }
 
-    @Test("R8")
+    @Test("Abort marks session and cancels alerts")
     func abortMarksSessionAndCancelsAlerts() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -87,7 +85,7 @@ struct SessionRunnerTests {
         #expect(context.notifications.cancelledAllStageCount == 2)
     }
 
-    @Test("R9")
+    @Test("Ticks follow the curve inside the window")
     func ticksFollowTheCurveInsideTheWindow() throws {
         let context = try makeRunner(stageSeconds: [100], preAlertSeconds: 30)
         context.runner.start(now: start)
@@ -112,7 +110,7 @@ struct SessionRunnerTests {
         #expect(gaps.last ?? 0 <= 0.5)
     }
 
-    @Test("R10")
+    @Test("Ticks at most once per call after a time jump")
     func ticksAtMostOncePerCallAfterAJump() throws {
         let context = try makeRunner(stageSeconds: [100], preAlertSeconds: 30)
         context.runner.start(now: start)
@@ -122,7 +120,7 @@ struct SessionRunnerTests {
         #expect(context.sound.tickCount == 1)
     }
 
-    @Test("R11")
+    @Test("No ticks outside the window")
     func noTicksOutsideTheWindow() throws {
         let context = try makeRunner(stageSeconds: [100], preAlertSeconds: 30)
         context.runner.start(now: start)
@@ -133,7 +131,7 @@ struct SessionRunnerTests {
         #expect(context.sound.preAlertCount == 0)
     }
 
-    @Test("R12")
+    @Test("Remaining at start equals planned seconds")
     func remainingAtStartEqualsPlannedSeconds() throws {
         let context = try makeRunner()
         context.runner.start(now: start)
@@ -145,8 +143,10 @@ struct SessionRunnerTests {
         // та самая лишняя секунда, которая промаргивала на экране.
         #expect(context.runner.remainingSeconds(now: start.addingTimeInterval(-0.2)) == 101)
     }
+}
 
-    private func makeRunner(
+private extension SessionRunnerTests {
+    func makeRunner(
         stageSeconds: [Int] = [100, 60],
         preAlertSeconds: Int = 10
     ) throws -> RunnerContext {

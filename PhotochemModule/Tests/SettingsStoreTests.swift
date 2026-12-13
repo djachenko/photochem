@@ -4,7 +4,7 @@ import Testing
 
 @MainActor
 struct SettingsStoreTests {
-    @Test("Пустые настройки используют URL конфигов модуля")
+    @Test("Default settings use the module config URL")
     func emptySettingsUseModuleConfigURL() throws {
         let suiteName = "SettingsStoreTests.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
@@ -17,7 +17,7 @@ struct SettingsStoreTests {
         #expect(defaults.object(forKey: "config.remoteURL") == nil)
     }
 
-    @Test("Сохранённый URL сохраняется при повторном создании настроек", arguments: [
+    @Test("Saved URL persists across settings instances", arguments: [
         "https://example.org/custom/processes/",
         "https://raw.githubusercontent.com/djachenko/photochem/master/config/",
     ])

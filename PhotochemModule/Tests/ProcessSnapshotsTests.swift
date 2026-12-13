@@ -1,5 +1,4 @@
 import Foundation
-import PhotochemCore
 @testable import PhotochemModule
 import SwiftData
 import Testing
@@ -151,8 +150,10 @@ struct ProcessSnapshotsTests {
         #expect(oldTimes.first?.seconds == 180)
         #expect(newTimes.first?.seconds == 210)
     }
+}
 
-    private func process(id: String, date: String, seconds: String) throws -> DevelopmentProcess {
+private extension ProcessSnapshotsTests {
+    func process(id: String, date: String, seconds: String) throws -> DevelopmentProcess {
         let json = """
         {"schema_version":2,"updated_at":"\(date)","id":"\(id)","name":"Process",
          "capacity_films":8,"shelf_life_days":30,
@@ -161,7 +162,7 @@ struct ProcessSnapshotsTests {
         return try ConfigParser.parseProcess(Data(json.utf8))
     }
 
-    private func makeTransfer(_ context: ModelContext, config: ConfigService) -> HistoryTransfer {
+    func makeTransfer(_ context: ModelContext, config: ConfigService) -> HistoryTransfer {
         HistoryTransfer(
             modelContext: context,
             configService: config,
@@ -169,7 +170,7 @@ struct ProcessSnapshotsTests {
         )
     }
 
-    private func makeContainer() throws -> ModelContainer {
+    func makeContainer() throws -> ModelContainer {
         try ModelContainer(
             for: ChemistryKit.self,
             DevelopmentSession.self,
@@ -180,7 +181,7 @@ struct ProcessSnapshotsTests {
         )
     }
 
-    private func makeContainer(url: URL) throws -> ModelContainer {
+    func makeContainer(url: URL) throws -> ModelContainer {
         try ModelContainer(
             for: ChemistryKit.self,
             DevelopmentSession.self,

@@ -7,10 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		BB0000000000000000000101 /* PhotochemModule in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000001 /* PhotochemModule */; };
-		BB0000000000000000000102 /* PhotochemWidgetsUI in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000002 /* PhotochemWidgetsUI */; };
-
 		AA0000000000000000000508 /* PhotochemWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000502 /* PhotochemWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		BB0000000000000000000101 /* PhotochemModule in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000001 /* PhotochemModule */; };
+		BB0000000000000000000102 /* PhotochemModule in Frameworks */ = {isa = PBXBuildFile; productRef = BB0000000000000000000001 /* PhotochemModule */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -38,18 +37,13 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		EE0000000000000000000001 /* Debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configurations/Debug.xcconfig; sourceTree = "<group>"; };
-		EE0000000000000000000002 /* Release.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configurations/Release.xcconfig; sourceTree = "<group>"; };
-		EE0000000000000000000003 /* App.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configurations/App.xcconfig; sourceTree = "<group>"; };
-		EE0000000000000000000004 /* Widgets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configurations/Widgets.xcconfig; sourceTree = "<group>"; };
-		EE0000000000000000000006 /* Common.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configurations/Common.xcconfig; sourceTree = "<group>"; };
-		AA0000000000000000000600 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		AA0000000000000000000502 /* PhotochemWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PhotochemWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA0000000000000000000600 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Version.xcconfig; sourceTree = "<group>"; };
 		D0943A02304A0F0000C2084A /* PhotochemApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotochemApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		AA0000000000000000000518 /* Exceptions for "PhotochemWidgets" folder in "PhotochemWidgetsExtension" target */ = {
+		AA0000000000000000000518 /* Exceptions for "WidgetExtension" folder in "PhotochemWidgetsExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -59,17 +53,27 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		D0943A04304A0F0000C2084A /* App */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = App;
-			sourceTree = "<group>";
-		};
-		AA0000000000000000000501 /* PhotochemWidgets */ = {
+		AA0000000000000000000501 /* WidgetExtension */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				AA0000000000000000000518 /* Exceptions for "PhotochemWidgets" folder in "PhotochemWidgetsExtension" target */,
+				AA0000000000000000000518 /* Exceptions for "WidgetExtension" folder in "PhotochemWidgetsExtension" target */,
 			);
-			path = Widgets;
+			path = WidgetExtension;
+			sourceTree = "<group>";
+		};
+		D0943A04304A0F0000C2084A /* Sources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Sources;
+			sourceTree = "<group>";
+		};
+		EE0000000000000000000007 /* Configurations */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Configurations;
+			sourceTree = "<group>";
+		};
+		EE0000000000000000000008 /* Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -79,7 +83,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BB0000000000000000000102 /* PhotochemWidgetsUI in Frameworks */,
+				BB0000000000000000000102 /* PhotochemModule in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -98,13 +102,10 @@
 			isa = PBXGroup;
 			children = (
 				AA0000000000000000000600 /* Version.xcconfig */,
-				EE0000000000000000000001 /* Debug.xcconfig */,
-				EE0000000000000000000002 /* Release.xcconfig */,
-				EE0000000000000000000003 /* App.xcconfig */,
-				EE0000000000000000000004 /* Widgets.xcconfig */,
-				EE0000000000000000000006 /* Common.xcconfig */,
-				D0943A04304A0F0000C2084A /* App */,
-				AA0000000000000000000501 /* PhotochemWidgets */,
+				EE0000000000000000000007 /* Configurations */,
+				D0943A04304A0F0000C2084A /* Sources */,
+				EE0000000000000000000008 /* Resources */,
+				AA0000000000000000000501 /* WidgetExtension */,
 				D0943A03304A0F0000C2084A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -134,11 +135,11 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				AA0000000000000000000501 /* PhotochemWidgets */,
+				AA0000000000000000000501 /* WidgetExtension */,
 			);
 			name = PhotochemWidgetsExtension;
 			packageProductDependencies = (
-				BB0000000000000000000002 /* PhotochemWidgetsUI */,
+				BB0000000000000000000001 /* PhotochemModule */,
 			);
 			productName = PhotochemWidgetsExtension;
 			productReference = AA0000000000000000000502 /* PhotochemWidgetsExtension.appex */;
@@ -159,7 +160,8 @@
 				AA0000000000000000000511 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				D0943A04304A0F0000C2084A /* App */,
+				D0943A04304A0F0000C2084A /* Sources */,
+				EE0000000000000000000008 /* Resources */,
 			);
 			name = PhotochemApp;
 			packageProductDependencies = (
@@ -253,38 +255,52 @@
 /* Begin XCBuildConfiguration section */
 		AA0000000000000000000516 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EE0000000000000000000004 /* Widgets.xcconfig */;
-			buildSettings = {};
+			baseConfigurationReferenceAnchor = EE0000000000000000000007 /* Configurations */;
+			baseConfigurationReferenceRelativePath = Widgets.xcconfig;
+			buildSettings = {
+			};
 			name = Debug;
 		};
 		AA0000000000000000000517 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EE0000000000000000000004 /* Widgets.xcconfig */;
-			buildSettings = {};
+			baseConfigurationReferenceAnchor = EE0000000000000000000007 /* Configurations */;
+			baseConfigurationReferenceRelativePath = Widgets.xcconfig;
+			buildSettings = {
+			};
 			name = Release;
 		};
 		D0943A0B304A0F0100C2084A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EE0000000000000000000001 /* Debug.xcconfig */;
-			buildSettings = {};
+			baseConfigurationReferenceAnchor = EE0000000000000000000007 /* Configurations */;
+			baseConfigurationReferenceRelativePath = Debug.xcconfig;
+			buildSettings = {
+				DEVELOPMENT_TEAM = 2T7P8BR7NV;
+			};
 			name = Debug;
 		};
 		D0943A0C304A0F0100C2084A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EE0000000000000000000002 /* Release.xcconfig */;
-			buildSettings = {};
+			baseConfigurationReferenceAnchor = EE0000000000000000000007 /* Configurations */;
+			baseConfigurationReferenceRelativePath = Release.xcconfig;
+			buildSettings = {
+				DEVELOPMENT_TEAM = 2T7P8BR7NV;
+			};
 			name = Release;
 		};
 		D0943A0E304A0F0100C2084A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EE0000000000000000000003 /* App.xcconfig */;
-			buildSettings = {};
+			baseConfigurationReferenceAnchor = EE0000000000000000000007 /* Configurations */;
+			baseConfigurationReferenceRelativePath = App.xcconfig;
+			buildSettings = {
+			};
 			name = Debug;
 		};
 		D0943A0F304A0F0100C2084A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = EE0000000000000000000003 /* App.xcconfig */;
-			buildSettings = {};
+			baseConfigurationReferenceAnchor = EE0000000000000000000007 /* Configurations */;
+			baseConfigurationReferenceRelativePath = App.xcconfig;
+			buildSettings = {
+			};
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
@@ -325,16 +341,12 @@
 			relativePath = ..;
 		};
 /* End XCLocalSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
 		BB0000000000000000000001 /* PhotochemModule */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D00FD15730B77BD000B7BAD7 /* XCLocalSwiftPackageReference ".." */;
 			productName = PhotochemModule;
-		};
-		BB0000000000000000000002 /* PhotochemWidgetsUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D00FD15730B77BD000B7BAD7 /* XCLocalSwiftPackageReference ".." */;
-			productName = PhotochemWidgetsUI;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

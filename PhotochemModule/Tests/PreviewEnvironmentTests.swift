@@ -5,7 +5,7 @@ import Testing
 /// рекурсивный `dispatch_once` роняет каждое превью.
 @MainActor
 struct PreviewEnvironmentTests {
-    @Test("P1: засев превью не входит в resolver повторно")
+    @Test("Preview seeding avoids resolver recursion")
     func seededStoreIsReachable() {
         #expect(PreviewEnvironment.session.kit == PreviewEnvironment.kit)
     }
