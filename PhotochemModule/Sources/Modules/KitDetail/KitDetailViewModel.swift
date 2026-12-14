@@ -55,7 +55,7 @@ final class KitDetailViewModel {
     }
 
     func toggleArchived() {
-        kit.archivedAt = kit.isArchived ? nil : .now
+        kit.archivedAt = if kit.isArchived { nil } else { .now }
         try? modelContext.save()
     }
 }

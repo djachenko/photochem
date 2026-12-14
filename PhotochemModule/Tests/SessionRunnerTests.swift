@@ -7,6 +7,16 @@ import Testing
 struct SessionRunnerTests {
     private let start = Date(timeIntervalSince1970: 1_000_000)
 
+    @Test("Returns stages only for valid indices")
+    func returnsStagesOnlyForValidIndices() throws {
+        let context = try makeRunner()
+
+        #expect(context.runner.stage(at: -1) == nil)
+        #expect(context.runner.stage(at: 0)?.plannedSeconds == 100)
+        #expect(context.runner.stage(at: 1)?.plannedSeconds == 60)
+        #expect(context.runner.stage(at: 2) == nil)
+    }
+
     @Test("Starts first stage")
     func startsFirstStage() throws {
         let context = try makeRunner()

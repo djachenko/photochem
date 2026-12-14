@@ -3,7 +3,8 @@ nonisolated enum TimeFormatting {
         let minutes = seconds / 60
         let remainder = seconds % 60
 
-        return "\(minutes):\(remainder < 10 ? "0" : "")\(remainder)"
+        let padding = if remainder < 10 { "0" } else { "" }
+        return "\(minutes):\(padding)\(remainder)"
     }
 
     static func parse(_ string: String) -> Int? {

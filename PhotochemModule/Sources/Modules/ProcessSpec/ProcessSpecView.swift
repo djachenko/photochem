@@ -55,9 +55,11 @@ struct ProcessSpecView: View {
 
 private extension ProcessSpecView {
     func filmsText(_ range: FilmRange) -> String {
-        range.films.count == 1
-            ? String(localized: .processSpecFilm(range.films.lowerBound))
-            : String(localized: .processSpecFilmRange(range.films.lowerBound, range.films.upperBound))
+        if range.films.count == 1 {
+            String(localized: .processSpecFilm(range.films.lowerBound))
+        } else {
+            String(localized: .processSpecFilmRange(range.films.lowerBound, range.films.upperBound))
+        }
     }
 }
 

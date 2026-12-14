@@ -66,7 +66,13 @@ private extension KitDetailView {
         }
         .toolbar {
             Menu(String(localized: .kitDetailMore), systemImage: "ellipsis.circle") {
-                Button(kit.isArchived ? String(localized: .kitDetailUnarchive) : String(localized: .kitDetailArchive)) {
+                let title = if kit.isArchived {
+                    String(localized: .kitDetailUnarchive)
+                } else {
+                    String(localized: .kitDetailArchive)
+                }
+
+                Button(title) {
                     viewModel.toggleArchived()
                 }
             }
@@ -121,6 +127,8 @@ private extension KitDetailView {
                     .foregroundStyle(.secondary)
             } else {
                 ForEach(viewModel.sessions) { session in
+                    let statusColor: Color = if session.status == .aborted { .orange } else { .secondary }
+
                     NavigationLink {
                         SessionHistoryView(session: session)
                     } label: {
@@ -136,7 +144,7 @@ private extension KitDetailView {
 
                             Label(session.status.title, systemImage: session.status.iconName)
                                 .font(.caption)
-                                .foregroundStyle(session.status == .aborted ? .orange : .secondary)
+                                .foregroundStyle(statusColor)
                         }
                     }
                 }

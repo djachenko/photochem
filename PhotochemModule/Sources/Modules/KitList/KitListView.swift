@@ -115,7 +115,9 @@ struct KitListView: View {
 
 private extension KitListView {
     func row(_ kit: ChemistryKit) -> some View {
-        NavigationLink {
+        let expiryColor: Color = if viewModel.isExpired(kit) { .orange } else { .secondary }
+
+        return NavigationLink {
             resolver ~> (KitDetailView.self, with: kit)
         } label: {
             VStack(alignment: .leading, spacing: 4) {
@@ -125,7 +127,7 @@ private extension KitListView {
                 HStack(spacing: 6) {
                     Text(viewModel.subtitle(for: kit))
                         .font(.subheadline)
-                        .foregroundStyle(viewModel.isExpired(kit) ? .orange : .secondary)
+                        .foregroundStyle(expiryColor)
 
                     if viewModel.isExpired(kit) {
                         Image(systemName: "exclamationmark.triangle.fill")

@@ -136,13 +136,15 @@ private extension RunnerView {
     }
 
     func running(runner: SessionRunner, stageIndex: Int, preAlertFired: Bool) -> some View {
-        VStack(spacing: 24) {
+        let tint: Color = if preAlertFired { .orange } else { .accentColor }
+
+        return VStack(spacing: 24) {
             progressLabel(runner: runner, stageIndex: stageIndex)
             if let stage = runner.stage(at: stageIndex) {
                 CircleTimerView(
                     progress: progress(runner: runner, stage: stage),
                     timeText: TimeFormatting.format(seconds: runner.remainingSeconds(now: now)),
-                    tint: preAlertFired ? .orange : .accentColor
+                    tint: tint
                 )
                 Text(stage.name)
                     .font(.title2)

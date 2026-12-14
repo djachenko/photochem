@@ -60,7 +60,7 @@ final class SessionRunner {
     }
 
     func stage(at index: Int) -> StageSnapshot? {
-        stages.indices.contains(index) ? stages[index] : nil
+        if stages.indices.contains(index) { stages[index] } else { nil }
     }
 
     var currentStageIndex: Int? {
@@ -115,7 +115,11 @@ final class SessionRunner {
                 alertService.playStageEnd()
             }
             notificationService.cancelStageAlerts(sessionID: session.id, stageIndex: stageIndex)
-            state = stageIndex + 1 < stages.count ? .preparing(stageIndex: stageIndex + 1) : .finished
+            state = if stageIndex + 1 < stages.count {
+                .preparing(stageIndex: stageIndex + 1)
+            } else {
+                .finished
+            }
             if case .preparing(let nextIndex) = state {
                 publishActivityState(stageIndex: nextIndex, phase: DevelopmentActivityPhase.preparing, endDate: nil)
             } else {
