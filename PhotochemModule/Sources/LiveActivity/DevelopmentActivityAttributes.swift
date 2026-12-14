@@ -2,7 +2,7 @@ import ActivityKit
 import Foundation
 
 nonisolated struct DevelopmentActivityAttributes: ActivityAttributes, Sendable {
-    nonisolated struct ContentState: Codable, Hashable, Sendable {
+    struct ContentState: Codable, Hashable, Sendable {
         let stageIndex: Int
         let stageName: String
         let phase: String

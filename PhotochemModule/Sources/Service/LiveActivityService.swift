@@ -42,8 +42,8 @@ final class LiveActivityServiceImpl: LiveActivityService {
     }
 }
 
-private extension LiveActivityServiceImpl {
-    nonisolated static func update(
+nonisolated private extension LiveActivityServiceImpl {
+    static func update(
         activityID: String,
         state: DevelopmentActivityAttributes.ContentState
     ) async {
@@ -53,14 +53,14 @@ private extension LiveActivityServiceImpl {
         await activity.update(ActivityContent(state: state, staleDate: nil))
     }
 
-    nonisolated static func end(activityID: String) async {
+    static func end(activityID: String) async {
         guard let activity = activity(id: activityID) else {
             return
         }
         await activity.end(nil, dismissalPolicy: .immediate)
     }
 
-    nonisolated static func activity(id: String) -> Activity<DevelopmentActivityAttributes>? {
+    static func activity(id: String) -> Activity<DevelopmentActivityAttributes>? {
         Activity<DevelopmentActivityAttributes>.activities.first { $0.id == id }
     }
 }

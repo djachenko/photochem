@@ -66,8 +66,8 @@ nonisolated enum ConfigParser {
     }
 }
 
-private extension ConfigParser {
-    nonisolated static func stage(from raw: RawStage, capacityFilms: Int) throws -> ProcessStage {
+nonisolated private extension ConfigParser {
+    static func stage(from raw: RawStage, capacityFilms: Int) throws -> ProcessStage {
         if let preAlertSeconds = raw.preAlertSeconds, preAlertSeconds < 1 {
             throw CoreError.validationFailed(
                 rule: .positiveStagePreAlert,
@@ -85,7 +85,7 @@ private extension ConfigParser {
         )
     }
 
-    nonisolated static func timing(from raw: RawStage, capacityFilms: Int) throws -> StageTiming {
+    static func timing(from raw: RawStage, capacityFilms: Int) throws -> StageTiming {
         switch (raw.time, raw.timeByFilm) {
             case (let time?, nil):
                 return .fixed(seconds: try seconds(from: time, stageId: raw.id))
@@ -99,7 +99,7 @@ private extension ConfigParser {
         }
     }
 
-    nonisolated static func ranges(
+    static func ranges(
         from table: [RawRange],
         stageId: String,
         capacityFilms: Int
@@ -135,7 +135,7 @@ private extension ConfigParser {
         return ranges
     }
 
-    nonisolated static func range(from raw: RawRange, stageId: String) throws -> FilmRange {
+    static func range(from raw: RawRange, stageId: String) throws -> FilmRange {
         guard raw.from >= 1, raw.from <= raw.to else {
             throw CoreError.validationFailed(
                 rule: .validFilmRange,
@@ -145,14 +145,14 @@ private extension ConfigParser {
         return FilmRange(films: raw.from...raw.to, seconds: try seconds(from: raw.time, stageId: stageId))
     }
 
-    nonisolated static func seconds(from time: String, stageId: String) throws -> Int {
+    static func seconds(from time: String, stageId: String) throws -> Int {
         guard let seconds = TimeFormatting.parse(time) else {
             throw CoreError.validationFailed(rule: .validTimeFormat, detail: "Этап \(stageId): время «\(time)» не в формате M:SS")
         }
         return seconds
     }
 
-    nonisolated static func describe(_ range: FilmRange?) -> String {
+    static func describe(_ range: FilmRange?) -> String {
         range.map { "\($0.films.lowerBound)–\($0.films.upperBound)" } ?? "—"
     }
 }
