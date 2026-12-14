@@ -26,7 +26,6 @@ struct ConfigParserTests {
 
     private static var configDirectory: URL {
         URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent()   // Core
             .deletingLastPathComponent()   // Tests
             .deletingLastPathComponent()   // PhotochemModule
             .appendingPathComponent("Resources/Config")

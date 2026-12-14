@@ -16,8 +16,7 @@ iOS-приложение для проявки фотоплёнки: журна�
 
 - `Photochem.xcworkspace` — workspace оболочки и локального пакета Photochem. Открывать его для работы с приложением и тестами пакета.
 - `PhotochemModule/Sources/` — модуль SDK: `Core/`, `Model/`, `Service/`, `DI/` и `Modules/`.
-- `PhotochemModule/Tests/Core/` — тесты расчёта времени и валидации конфигурации.
-- `PhotochemModule/Tests/` — тесты приложения, сервисов и раннера.
+- `PhotochemModule/Tests/` — тесты расчётов, приложения, сервисов и раннера.
 - `PhotochemModule/Sources/LiveActivity/` — атрибуты Live Activity и UI виджета.
 - `PhotochemApp/WidgetExtension/` — тонкое расширение виджетов.
 - `PhotochemModule/Resources/Config/` — JSON-файлы процессов, включённые в ресурсы пакета. Индекс для remote-доставки генерирует `PhotochemModule/Scripts/generate_config_index.sh`; вручную его не менять.
