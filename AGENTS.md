@@ -14,17 +14,16 @@ iOS-приложение для проявки фотоплёнки: журна�
 
 ## Структура
 
-- `Photochem.xcworkspace` — workspace оболочки и локального пакета Photochem. Открывать его, чтобы видеть оба набора тестов.
-- `PhotochemModule/` — модуль приложения: `Model/`, `Service/`, `DI/` и `View/`.
-- `PhotochemModule/Core/` — расчёт времени и валидация конфигурации в составе пакета Photochem, с собственными тестами.
-- `PhotochemModule/Tests/` — тесты приложения, сервисов и раннера.
-- `PhotochemModule/Activity/` и `PhotochemModule/Widgets/` — атрибуты Live Activity и UI виджета.
-- `PhotochemApp/Widgets/` — тонкое расширение виджетов.
+- `Photochem.xcworkspace` — workspace оболочки и локального пакета Photochem. Открывать его для работы с приложением и тестами пакета.
+- `PhotochemModule/Sources/` — модуль SDK: `Core/`, `Model/`, `Service/`, `DI/` и `Modules/`.
+- `PhotochemModule/Tests/` — тесты расчётов, приложения, сервисов и раннера.
+- `PhotochemModule/Sources/LiveActivity/` — атрибуты Live Activity и UI виджета.
+- `PhotochemApp/WidgetExtension/` — тонкое расширение виджетов.
 - `PhotochemModule/Resources/Config/` — JSON-файлы процессов, включённые в ресурсы пакета. Индекс для remote-доставки генерирует `PhotochemModule/Scripts/generate_config_index.sh`; вручную его не менять.
 
 ## Архитектура и правила данных
 
-Расчёт и валидация конфигурации находятся в PhotochemCore. В приложении модели хранят данные, сервисы выполняют операции, ViewModel управляют состоянием экранов. Регистрации зависимостей находятся в `DI/` и сборках соответствующих экранов; используйте существующие соглашения Swinject и JustKittenDI.
+Расчёт и валидация конфигурации находятся в `Core/` модуля PhotochemModule. В приложении модели хранят данные, сервисы выполняют операции, ViewModel управляют состоянием экранов. Регистрации зависимостей находятся в `DI/`, `Model/` и сборках соответствующих экранов; используйте существующие соглашения Swinject и JustKittenDI.
 
 - Пробег комплекта вычисляется по всем плёнкам всех сессий, включая прерванные; отдельным счётчиком его не хранить.
 - Времена этапов фиксируются при старте сессии в `StageSnapshot`. `SessionRunner` использует этот снимок; обновление конфигурации не должно менять уже начатую сессию или её историю.
@@ -33,7 +32,7 @@ iOS-приложение для проявки фотоплёнки: журна�
 
 ## Проверки
 
-Схема `Photochem` использует `PhotochemApp/PhotochemApp.xctestplan`: в нём тесты приложения и PhotochemCore. Для запуска через Xcode используйте workspace и эту схему. В CI проверки запускают workflows из `.github/workflows/` через RepoKit.
+Схема `Photochem` использует `PhotochemApp/PhotochemApp.xctestplan`: в нём тесты SDK и расчётного ядра. Для запуска через Xcode используйте workspace и эту схему. В CI проверки запускают workflows из `.github/workflows/` через RepoKit.
 
 Свой конфиг линтера — `.swiftlint.yml`, он наследует базовый. Проектные исключения и правила добавляйте в свой конфиг.
 

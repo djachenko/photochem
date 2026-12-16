@@ -1,0 +1,61 @@
+import Foundation
+import SwiftData
+
+@MainActor
+@Observable
+final class KitDetailViewModel {
+    let kit: ChemistryKit
+
+    private let modelContext: ModelContext
+
+    init(kit: ChemistryKit, modelContext: ModelContext) {
+        self.kit = kit
+        self.modelContext = modelContext
+    }
+
+    var process: DevelopmentProcess? {
+        kit.process
+    }
+
+    var mileageText: String {
+        guard let process else {
+            return "\(kit.mileage)"
+        }
+        return "\(kit.mileage) из \(process.capacityFilms)"
+    }
+
+    var remainingFilms: Int? {
+        process.map { $0.capacityFilms - kit.mileage }
+    }
+
+    var expiryWarning: String? {
+        guard let process,
+              kit.ageDays >= process.shelfLifeDays else {
+            return nil
+        }
+
+        return String(localized: .kitDetailExpiryWarning(kit.ageDays, process.shelfLifeDays))
+    }
+
+    var startBlockReason: String? {
+        guard let process else {
+            return String(localized: .kitDetailProcessMissing)
+        }
+        if kit.isArchived {
+            return String(localized: .kitDetailKitArchived)
+        }
+        if kit.mileage >= process.capacityFilms {
+            return String(localized: .kitDetailKitExhausted)
+        }
+        return nil
+    }
+
+    var sessions: [DevelopmentSession] {
+        kit.sessions.sorted { $0.startedAt > $1.startedAt }
+    }
+
+    func toggleArchived() {
+        kit.archivedAt = if kit.isArchived { nil } else { .now }
+        try? modelContext.save()
+    }
+}

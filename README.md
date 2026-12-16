@@ -43,18 +43,17 @@ Photochem — таймер для проявки плёнки на iPhone. Ра�
 - Swift Testing — тесты.
 - SwiftLint — проверка стиля кода.
 
-Архитектура — MVVM. Экраны, сервисы, расчётное ядро и ресурсы собраны в Swift-пакет с продуктами `PhotochemModule`, `PhotochemCore` и `PhotochemWidgetsUI`. Отдельная оболочка подключает модуль и показывает его корневой экран.
+Архитектура — MVVM. Экраны, сервисы, расчётное ядро и ресурсы собраны в Swift-пакет с продуктом `PhotochemModule`. Отдельная оболочка подключает модуль и показывает его корневой экран.
 
 | Компонент | Ответственность |
 |---|---|
-| [PhotochemModule](PhotochemModule/) | SwiftUI-экраны, выполнение сеанса, звуки, уведомления и хранение данных |
-| [PhotochemCore](PhotochemModule/Core/) | Расчёт времени и валидация процессов |
-| [PhotochemWidgetsUI](PhotochemModule/Widgets/) | Отображение Live Activity |
+| [PhotochemModule](PhotochemModule/Sources/) | Расчёт времени, валидация процессов, экраны, сеансы, уведомления и хранение данных |
+| [Live Activity](PhotochemModule/Sources/LiveActivity/) | Данные и отображение текущего этапа |
 | [PhotochemApp](PhotochemApp/) | Точка входа приложения, assets и тонкое расширение виджета |
 
 ## Разработка
 
-Открывать `Photochem.xcworkspace`, схема `Photochem`. Корневой `Package.swift` описывает переиспользуемые targets; исходники оболочки находятся непосредственно в `PhotochemApp/`. Тесты приложения из `PhotochemModule/Tests/` запускаются вместе с тестами ядра через общий test plan.
+Открывать `Photochem.xcworkspace`, схема `Photochem`. Корневой `Package.swift` описывает переиспользуемые targets; исходники оболочки находятся в `PhotochemApp/Sources/`. Тесты SDK и ядра из `PhotochemModule/Tests/` запускаются через общий test plan; отдельно от приложения — схемой `PhotochemSDKTests`.
 
 Тесты ядра входят в test plan схемы `Photochem`. Линтер запускается командой `swiftlint` из корня репозитория.
 

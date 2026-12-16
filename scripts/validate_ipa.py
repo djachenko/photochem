@@ -40,16 +40,21 @@ with zipfile.ZipFile(ipa) as archive:
 
     app_info = plistlib.loads(archive.read(f"{app_path}/Info.plist"))
     build = app_info.get("CFBundleVersion")
+
     if not isinstance(build, str) or not build:
         sys.exit("App build version is missing.")
+
     if build != expected_build:
         sys.exit("App build version does not match Version.xcconfig.")
 
     for path in (f"{app_path}/Info.plist", extension_path):
         info = plistlib.loads(archive.read(path))
 
-        expected_id = ("siberia.djachenko.photochem.widgets" if path == extension_path
-                       else "siberia.djachenko.photochem")
+        if path == extension_path:
+            expected_id = "siberia.djachenko.ios.Photochem.widgets"
+        else:
+            expected_id = "siberia.djachenko.ios.Photochem"
+
         if info.get("CFBundleIdentifier") != expected_id:
             sys.exit(f"{path} bundle identifier does not match {expected_id}.")
 

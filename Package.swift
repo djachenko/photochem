@@ -13,14 +13,6 @@ let package = Package(
             name: "PhotochemModule",
             targets: ["PhotochemModule"]
         ),
-        .library(
-            name: "PhotochemCore",
-            targets: ["PhotochemCore"]
-        ),
-        .library(
-            name: "PhotochemWidgetsUI",
-            targets: ["PhotochemWidgetsUI"]
-        ),
     ],
     dependencies: [
         .package(
@@ -38,25 +30,8 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "PhotochemCore",
-            path: "PhotochemModule",
-            exclude: [
-                "Activity", "DI", "Preview", "Resources", "Scripts", "Service", "Tests", "View", "Widgets",
-                "Constants.swift", "PhotochemModule.swift", "Core/Tests", "Core/.swiftlint.yml",
-                "Model/ChemistryKit.swift", "Model/DevelopmentSession.swift", "Model/FilmRecord.swift",
-                "Model/SessionStatus.swift", "Model/StageSnapshot.swift",
-            ],
-            sources: ["Core/Sources/PhotochemCore", "Model/DevelopmentProcess.swift"]
-        ),
-        .target(
-            name: "PhotochemActivity",
-            path: "PhotochemModule/Activity"
-        ),
-        .target(
             name: "PhotochemModule",
             dependencies: [
-                "PhotochemCore",
-                "PhotochemActivity",
                 "Swinject",
                 "SwinjectAutoregistration",
                 .product(
@@ -72,57 +47,31 @@ let package = Package(
                     package: "justkitten-swift"
                 ),
             ],
-            path: "PhotochemModule",
-            exclude: [
-                "Core",
-                "Activity",
-                "Widgets",
-                "Tests",
-                "Scripts",
-                "Model/DevelopmentProcess.swift",
-            ],
-            sources: [
-                "PhotochemModule.swift",
-                "Constants.swift",
-                "DI",
-                "Model",
-                "Preview",
-                "Service",
-                "View",
-            ],
+            path: "PhotochemModule/Sources",
             resources: [
                 .copy(
-                    "Resources/Config"
+                    "../Resources/Config"
                 ),
                 .process(
-                    "Resources/Strings/Localizable.xcstrings"
+                    "../Resources/Strings/Localizable.xcstrings"
                 ),
-                .process(
-                    "Resources/Sounds"
-                ),
+                .process("../Resources/Sounds/sound_end.caf"),
+                .process("../Resources/Sounds/sound_pre.caf"),
+                .process("../Resources/Sounds/sound_tick.caf"),
             ],
             swiftSettings: [
                 .defaultIsolation(MainActor.self),
             ]
         ),
-        .target(
-            name: "PhotochemWidgetsUI",
-            dependencies: ["PhotochemActivity"],
-            path: "PhotochemModule/Widgets",
-            sources: [
-                "DevelopmentActivityWidget.swift"
-            ],
-            resources: [
-                .process("../Resources/Strings/Localizable.xcstrings")
-            ],
-            swiftSettings: [
-                .defaultIsolation(MainActor.self)
-            ]
-        ),
         .testTarget(
-            name: "PhotochemCoreTests",
-            dependencies: ["PhotochemCore"],
-            path: "PhotochemModule/Core/Tests/PhotochemCoreTests"
+            name: "PhotochemModuleTests",
+            dependencies: [
+                "PhotochemModule",
+            ],
+            path: "PhotochemModule/Tests",
+            swiftSettings: [
+                .defaultIsolation(MainActor.self),
+            ]
         ),
     ]
 )

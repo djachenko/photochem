@@ -1,0 +1,7 @@
+{
+  "name": "Photochem",
+  "subtitle": "Таймер для проявки фотоплёнки",
+  "localizedDescription": "Расчёт времени этапов по пробегу химии, таймер проявки, Live Activity и журнал сеансов.",
+  "developerName": "Igor Djachenko",
+  "iconURL": "https://github.com/djachenko.png"
+}

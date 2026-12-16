@@ -1,5 +1,4 @@
 import Foundation
-import PhotochemCore
 @testable import PhotochemModule
 import SwiftData
 import Testing
@@ -59,30 +58,6 @@ struct HistoryTransferTests {
             films: .init(added: 0, skipped: 2), stages: .init(added: 0, skipped: 1)
         ))
         #expect(restored.archivedAt == nil && restored.mileage == 1)
-    }
-
-    private func checkRestored(
-        _ restored: ChemistryKit,
-        sourceKit: ChemistryKit,
-        session: DevelopmentSession,
-        film: FilmRecord,
-        stage: StageSnapshot,
-        date: Date
-    ) throws {
-        let restoredSession = try #require(restored.sessions.first)
-        let restoredStage = try #require(restoredSession.stages.first)
-        #expect(ChemistryKitDTO(model: restored).id == sourceKit.id)
-        #expect(restored.processID == sourceKit.processID && restored.processName == sourceKit.processName)
-        #expect(restored.mixedAt == date && restored.archivedAt == sourceKit.archivedAt)
-        #expect(restored.mileage == 1)
-        #expect(restoredSession.id == session.id && restoredSession.status == .aborted)
-        #expect(restoredSession.startedAt == session.startedAt && restoredSession.finishedAt == session.finishedAt)
-        #expect(restoredSession.films.first?.id == film.id && restoredSession.films.first?.orderIndex == 1)
-        #expect(restoredStage.id == stage.id && restoredStage.stageID == stage.stageID)
-        #expect(restoredStage.name == stage.name && restoredStage.prepare == stage.prepare)
-        #expect(restoredStage.tempC == stage.tempC)
-        #expect(restoredStage.orderIndex == 0 && restoredStage.plannedSeconds == 195)
-        #expect(restoredStage.preAlertSeconds == 15)
     }
 
     @Test
@@ -257,8 +232,34 @@ struct HistoryTransferTests {
         #expect(kit.mileage == 1 && kit.sessions.first?.id == sessionID)
         #expect(kit.sessions.first?.status == .aborted)
     }
+}
 
-    private func makeTransfer(_ context: ModelContext) -> HistoryTransfer {
+private extension HistoryTransferTests {
+    func checkRestored(
+        _ restored: ChemistryKit,
+        sourceKit: ChemistryKit,
+        session: DevelopmentSession,
+        film: FilmRecord,
+        stage: StageSnapshot,
+        date: Date
+    ) throws {
+        let restoredSession = try #require(restored.sessions.first)
+        let restoredStage = try #require(restoredSession.stages.first)
+        #expect(ChemistryKitDTO(model: restored).id == sourceKit.id)
+        #expect(restored.processID == sourceKit.processID && restored.processName == sourceKit.processName)
+        #expect(restored.mixedAt == date && restored.archivedAt == sourceKit.archivedAt)
+        #expect(restored.mileage == 1)
+        #expect(restoredSession.id == session.id && restoredSession.status == .aborted)
+        #expect(restoredSession.startedAt == session.startedAt && restoredSession.finishedAt == session.finishedAt)
+        #expect(restoredSession.films.first?.id == film.id && restoredSession.films.first?.orderIndex == 1)
+        #expect(restoredStage.id == stage.id && restoredStage.stageID == stage.stageID)
+        #expect(restoredStage.name == stage.name && restoredStage.prepare == stage.prepare)
+        #expect(restoredStage.tempC == stage.tempC)
+        #expect(restoredStage.orderIndex == 0 && restoredStage.plannedSeconds == 195)
+        #expect(restoredStage.preAlertSeconds == 15)
+    }
+
+    func makeTransfer(_ context: ModelContext) -> HistoryTransfer {
         HistoryTransfer(
             modelContext: context,
             configService: TransferTestConfig(),
@@ -266,7 +267,7 @@ struct HistoryTransferTests {
         )
     }
 
-    private func makeDiskContainer(url: URL) throws -> ModelContainer {
+    func makeDiskContainer(url: URL) throws -> ModelContainer {
         try ModelContainer(
             for: ChemistryKit.self,
             DevelopmentSession.self,
@@ -276,7 +277,7 @@ struct HistoryTransferTests {
         )
     }
 
-    private func makeContainer() throws -> ModelContainer {
+    func makeContainer() throws -> ModelContainer {
         try ModelContainer(
             for: ChemistryKit.self,
             DevelopmentSession.self,

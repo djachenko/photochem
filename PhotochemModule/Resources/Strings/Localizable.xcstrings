@@ -1,6 +1,61 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
+    "migrationTitle" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить журнал"
+          }
+        }
+      }
+    },
+    "migrationRetry" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Повторить"
+          }
+        }
+      }
+    },
+    "migrationOpenJournal" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открыть журнал"
+          }
+        }
+      }
+    },
+    "migrationMissingProcess" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не найден процесс: %@. Соответствующие комплекты нельзя использовать для проявки."
+          }
+        }
+      }
+    },
+    "migrationFailed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось обновить комплекты. %@"
+          }
+        }
+      }
+    },
     "configBundledMissing" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1065,17 +1120,6 @@
         }
       }
     },
-    "settingsHistoryExportError" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Не удалось сохранить файл журнала."
-          }
-        }
-      }
-    },
     "settingsHistoryExported" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1083,6 +1127,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Журнал сохранён в файл."
+          }
+        }
+      }
+    },
+    "settingsHistoryExportError" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Не удалось сохранить файл журнала."
           }
         }
       }
@@ -1105,6 +1160,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Импортировать журнал"
+          }
+        }
+      }
+    },
+    "settingsHistoryImported" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Новые записи добавлены в журнал."
           }
         }
       }
@@ -1138,17 +1204,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Импорт журнала"
-          }
-        }
-      }
-    },
-    "settingsHistoryImported" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Новые записи добавлены в журнал."
           }
         }
       }
@@ -1362,28 +1417,6 @@
         }
       }
     },
-    "widgetPressStart" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Жми Старт"
-          }
-        }
-      }
-    },
-    "widgetStageProgress" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Этап %1$lld из %2$lld · %3$@"
-          }
-        }
-      }
-    },
     "summaryFilmsDeveloped" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1459,6 +1492,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово"
+          }
+        }
+      }
+    },
+    "widgetPressStart" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Жми Старт"
+          }
+        }
+      }
+    },
+    "widgetStageProgress" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Этап %1$lld из %2$lld · %3$@"
           }
         }
       }

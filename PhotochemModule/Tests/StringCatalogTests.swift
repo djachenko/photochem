@@ -7,14 +7,14 @@ import Testing
 /// заводит в каталоге ключ вроде `%lld` при каждой сборке. Наши ключи — всегда
 /// идентификаторы, так что чужак виден по имени.
 struct StringCatalogTests {
-    @Test("S1")
+    @Test("Every key is an identifier")
     func everyKeyIsAnIdentifier() throws {
         let data = try Data(contentsOf: Self.catalogURL)
         let catalog = try JSONSerialization.jsonObject(with: data) as? [String: Any]
         let strings = try #require(catalog?["strings"] as? [String: Any])
 
         let extracted = strings.keys.filter { key in
-            !key.allSatisfy { $0.isLetter || $0.isNumber || $0 == "_" }
+            !key.unicodeScalars.allSatisfy { $0.isASCII && (CharacterSet.alphanumerics.contains($0) || $0 == "_") }
         }
 
         #expect(extracted.isEmpty, "В каталоге автоизвлечённые ключи: \(extracted.sorted())")
@@ -29,7 +29,7 @@ struct StringCatalogTests {
 }
 
 struct PackageResourceTests {
-    @Test("В bundle включены все канонические JSON без изменений")
+    @Test("Bundled process files match the originals")
     func bundledProcessesMatchCanonicalFiles() throws {
         let sourceDirectory = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent()   // Tests
@@ -53,7 +53,7 @@ struct PackageResourceTests {
         }
     }
 
-    @Test("Встроенные процессы доступны без ресурсов оболочки")
+    @Test("Bundled processes load without app resources")
     @MainActor
     func bundledProcessesLoadFromPackage() throws {
         let defaults = try #require(UserDefaults(suiteName: "PackageResourceTests.\(UUID().uuidString)"))
@@ -66,12 +66,12 @@ struct PackageResourceTests {
         #expect(service.process(id: "test_fast") != nil)
     }
 
-    @Test("Русские строки загружаются из бандла пакета")
+    @Test("Russian strings load from the package bundle")
     func localizedStringsResolveFromPackage() {
         #expect(String(localized: .kitListTitle) == "Химия")
     }
 
-    @Test("Сигналы воспроизводятся из пакета", arguments: ["sound_pre", "sound_tick", "sound_end"])
+    @Test("Alert sounds are playable from the package", arguments: ["sound_pre", "sound_tick", "sound_end"])
     func audioFilesArePlayable(name: String) throws {
         let url = try #require(Bundle.module.url(forResource: name, withExtension: "caf"))
         let player = try AVAudioPlayer(contentsOf: url)
@@ -79,7 +79,7 @@ struct PackageResourceTests {
         #expect(player.duration <= 3)
     }
 
-    @Test("Звуки уведомлений устанавливаются в Library/Sounds и обновляются")
+    @Test("Notification sounds are installed and updated")
     func notificationSoundsAreInstalled() throws {
         let library = URL.temporaryDirectory.appending(path: UUID().uuidString)
         let fileManager = FileManager()
