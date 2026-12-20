@@ -1,12 +1,13 @@
+import Appa
 import SwiftData
 import SwiftUI
 import Swinject
 import SwinjectAutoregistration
 
 @MainActor
-public final class PhotochemModule {
-    static let title = "Photochem"
-    static let symbol = "flask"
+public final class PhotochemModule: AppaModule {
+    public static let title = "Photochem"
+    public static let symbol = "flask"
 
     private let assembler: Assembler
 

@@ -25,13 +25,14 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/djachenko/justkitten-swift",
-            .upToNextMinor(from: "0.4.0")
+            .upToNextMinor(from: "0.5.0")
         )
     ],
     targets: [
         .target(
             name: "PhotochemModule",
             dependencies: [
+                .product(name: "Appa", package: "justkitten-swift"),
                 "Swinject",
                 "SwinjectAutoregistration",
                 .product(
