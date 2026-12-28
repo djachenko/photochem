@@ -25,7 +25,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/djachenko/justkitten-swift",
-            .upToNextMinor(from: "0.4.0")
+            .upToNextMinor(from: "0.5.0")
         )
     ],
     targets: [
@@ -34,27 +34,18 @@ let package = Package(
             dependencies: [
                 "Swinject",
                 "SwinjectAutoregistration",
-                .product(
-                    name: "JustKitten",
-                    package: "justkitten-swift"
-                ),
-                .product(
-                    name: "JustKittenDI",
-                    package: "justkitten-swift"
-                ),
-                .product(
-                    name: "ParaMap",
-                    package: "justkitten-swift"
-                ),
-            ],
+            ] + [
+                "Appa",
+                "JustKitten",
+                "JustKittenDI",
+                "ParaMap",
+            ].map {
+                .product(name: $0, package: "justkitten-swift")
+            },
             path: "PhotochemModule/Sources",
             resources: [
-                .copy(
-                    "../Resources/Config"
-                ),
-                .process(
-                    "../Resources/Strings/Localizable.xcstrings"
-                ),
+                .copy("../Resources/Config"),
+                .process("../Resources/Strings/Localizable.xcstrings"),
                 .process("../Resources/Sounds/sound_end.caf"),
                 .process("../Resources/Sounds/sound_pre.caf"),
                 .process("../Resources/Sounds/sound_tick.caf"),
